@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ejercicios — JavaScript en el navegador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Menú e información del curso">
+      <nav class="page-nav" aria-label="Secciones del curso">
+        <a href="index.html">Demo explicada</a>
+        <a href="ejercicios.html" aria-current="page">Ejercicios para practicar</a>
+      </nav>
+      <div class="notice-box">
+        <p class="notice-practice">
+          <strong>Acá sí practicás vos</strong>
+          Abrí el archivo <code>ejercicios.js</code> en el editor, completá lo que dice
+          <code>COMPLETÁ</code>, guardá el archivo y recargá esta página en el navegador
+          (F5 o Cmd+R). Si algo no anda, compará con la <a href="index.html">demo explicada</a>
+          y con los comentarios de <code>script.js</code> (esa demo es solo lectura).
+        </p>
+      </div>
+    </aside>
+
+    <div class="main-column">
+  <header class="site-header">
+    <p class="badge">Tu turno</p>
+    <h1>Ejercicios básicos</h1>
+    <p class="lead">
+      Variables, funciones, <code>textContent</code>, objetos, arrays, y un calendario que lee los
+      turnos que cargás vos.
+    </p>
+  </header>
+
+  <main class="layout">
+    <section class="card" id="ej1">
+      <div class="card-head">
+        <span class="pill">1</span>
+        <h2>Variable</h2>
+      </div>
+      <p class="hint">
+        En <code>ejercicios.js</code>, buscá <strong>MI_NOMBRE</strong> y poné tu nombre entre comillas.
+        Después tocá el botón.
+      </p>
+      <button type="button" class="btn primary" id="ej1-btn">Mostrar mi nombre</button>
+      <div class="output" id="ej1-out" aria-live="polite">
+        <span class="placeholder">Resultado del ejercicio 1…</span>
+      </div>
+    </section>
+
+    <section class="card" id="ej2">
+      <div class="card-head">
+        <span class="pill">2</span>
+        <h2>Función con return</h2>
+      </div>
+      <p class="hint">
+        Completá la función <code>triple</code> en <code>ejercicios.js</code>: tiene que devolver el número
+        multiplicado por 3. Probalo con el botón.
+      </p>
+      <div class="form-row">
+        <label for="ej2-num">Número</label>
+        <input type="number" id="ej2-num" value="4" />
+      </div>
+      <button type="button" class="btn secondary" id="ej2-btn">Calcular triple</button>
+      <div class="output" id="ej2-out" aria-live="polite">
+        <span class="placeholder">Resultado del ejercicio 2…</span>
+      </div>
+    </section>
+
+    <section class="card card-wide" id="ej3">
+      <div class="card-head">
+        <span class="pill">3</span>
+        <h2>Mostrar lo que escribió el usuario</h2>
+      </div>
+      <p class="hint">
+        Ya leemos el input por vos. Solo falta que completes <strong>una línea</strong> en
+        <code>ejercicios.js</code>: asignar <code>salida.textContent</code> con
+        <code>'Escribiste: '</code> más la variable <code>palabra</code>.
+      </p>
+      <div class="form-row">
+        <label for="ej3-palabra">Escribí cualquier cosa</label>
+        <input type="text" id="ej3-palabra" placeholder="Ej: me gusta el chocolate" />
+      </div>
+      <button type="button" class="btn primary" id="ej3-btn">Mostrar en pantalla</button>
+      <div class="output" id="ej3-out" aria-live="polite">
+        <span class="placeholder">Resultado del ejercicio 3…</span>
+      </div>
+    </section>
+
+    <section class="card card-wide" id="ej4">
+      <div class="card-head">
+        <span class="pill">4</span>
+        <h2>Icono según lo que elige la persona</h2>
+      </div>
+      <p class="hint">
+        En <code>ejercicios.js</code> configurás el array <code>OPCIONES_EJ4</code>: cada actividad
+        tiene <code>value</code> (id sin espacios), <code>label</code> (texto del menú) y
+        <code>emoji</code>. El desplegable se arma solo con ese código al recargar la página.
+      </p>
+      <div class="form-row">
+        <label for="ej4-actividad">Actividad</label>
+        <select id="ej4-actividad" aria-describedby="ej4-actividad-hint"></select>
+        <p class="field-note" id="ej4-actividad-hint">
+          Si el menú está vacío o incompleto, revisá <code>OPCIONES_EJ4</code> y recargá.
+        </p>
+      </div>
+      <button type="button" class="btn secondary" id="ej4-btn">Mostrar icono</button>
+      <div class="icon-preview" id="ej4-out" aria-live="polite">
+        <span class="placeholder">Acá se verá el emoji grande…</span>
+      </div>
+    </section>
+
+    <section class="card card-wide" id="ej5">
+      <div class="card-head">
+        <span class="pill">5</span>
+        <h2>Sacar turno</h2>
+      </div>
+      <p class="hint">
+        Completá en <code>ejercicios.js</code> la línea que hace <code>push</code> al array
+        <code>turnos</code>. Los turnos se usan también en el calendario (ejercicio 6).
+      </p>
+      <div class="form-grid form-grid--turno">
+        <div class="form-row">
+          <label for="turno-nombre">Nombre</label>
+          <input type="text" id="turno-nombre" placeholder="Ej: Ana" autocomplete="name" />
+        </div>
+        <div class="form-row">
+          <label for="turno-fecha">Día</label>
+          <input type="date" id="turno-fecha" />
+        </div>
+        <div class="form-row">
+          <label for="turno-hora">Hora</label>
+          <input type="time" id="turno-hora" value="10:00" />
+        </div>
+      </div>
+      <button type="button" class="btn primary" id="btn-reservar-turno">Reservar turno</button>
+      <p class="hint hint-tight">Turnos cargados:</p>
+      <ul class="turnos-list" id="lista-turnos" aria-live="polite"></ul>
+    </section>
+
+    <section class="card card-wide" id="ej6">
+      <div class="card-head">
+        <span class="pill">6</span>
+        <h2>Ver turnos en el calendario</h2>
+      </div>
+      <p class="hint">
+        El calendario se arma con JavaScript. Completá la función
+        <code>turnosDelDia(fechaISO)</code> para que los días con turnos se marquen y podas ver el
+        detalle al hacer clic.
+      </p>
+      <div class="cal-toolbar">
+        <button type="button" class="btn ghost btn-cal-nav" id="cal-prev" aria-label="Mes anterior">←</button>
+        <h3 class="cal-titulo" id="cal-titulo">Mes</h3>
+        <button type="button" class="btn ghost btn-cal-nav" id="cal-next" aria-label="Mes siguiente">→</button>
+      </div>
+      <div class="cal-weekdays" aria-hidden="true">
+        <span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span>
+      </div>
+      <div class="cal-grid" id="cal-grid" role="grid" aria-label="Calendario del mes"></div>
+      <div class="output cal-detalle" id="cal-detalle" aria-live="polite">
+        <span class="placeholder">Tocá un día del calendario para ver si hay turnos.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      ¿Perdida o perdido? Volvé a la <a href="index.html">demo con comentarios</a>.
+      Acordate: guardá <code>ejercicios.js</code> y recargá el navegador.
+    </p>
+  </footer>
+    </div>
+  </div>
+
+  <script src="ejercicios.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo explicada — JavaScript en el navegador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Menú e información del curso">
+      <nav class="page-nav" aria-label="Secciones del curso">
+        <a href="index.html" aria-current="page">Demo explicada</a>
+        <a href="ejercicios.html">Ejercicios para practicar</a>
+      </nav>
+      <div class="notice-box">
+        <p class="notice-demo">
+          <strong>Solo para entender (no es tarea)</strong>
+          Esta página y el archivo <code>script.js</code> están listos para que veas cómo se conectan
+          el HTML, los botones y el código. <strong>No hace falta que modifiques nada</strong>: leé los
+          comentarios en el editor si querés y probá los botones acá. Cuando quieras practicar vos,
+          andá a <a href="ejercicios.html">Ejercicios para practicar</a>.
+        </p>
+      </div>
+    </aside>
+
+    <div class="main-column">
+  <header class="site-header">
+    <p class="badge">Clase práctica</p>
+    <h1>JavaScript en el front</h1>
+    <p class="lead">
+      Todo lo que hagamos ocurre en <strong>el navegador</strong>: lee lo que escribís,
+      guarda en <em>variables</em>, y usamos <em>funciones</em> para calcular o mostrar texto.
+    </p>
+  </header>
+
+  <main class="layout">
+    <!-- Variables -->
+    <section class="card" id="variables">
+      <div class="card-head">
+        <span class="pill">1</span>
+        <h2>Variables</h2>
+      </div>
+      <p class="hint">
+        <code>let</code> y <code>const</code> guardan datos. Acá el valor sale en la caja gris cuando tocás el botón.
+      </p>
+      <div class="form-row">
+        <label for="nombre">Nombre (texto)</label>
+        <input type="text" id="nombre" placeholder="Ej: Malena" autocomplete="given-name" />
+      </div>
+      <div class="form-row">
+        <label for="edad">Edad (número)</label>
+        <input type="number" id="edad" placeholder="Ej: 12" min="0" max="120" />
+      </div>
+      <button type="button" class="btn primary" id="btn-variables">Guardar en variables y mostrar</button>
+      <div class="output" id="out-variables" aria-live="polite">
+        <span class="placeholder">El resultado aparecerá acá…</span>
+      </div>
+      <details class="code-peek">
+        <summary>Ver idea del código (para la clase)</summary>
+        <pre><code>const nombre = document.querySelector('#nombre').value;
+const edad = document.querySelector('#edad').value;
+// mostrar en pantalla cambiando el texto de un elemento</code></pre>
+      </details>
+    </section>
+
+    <!-- Funciones -->
+    <section class="card" id="funciones">
+      <div class="card-head">
+        <span class="pill">2</span>
+        <h2>Funciones</h2>
+      </div>
+      <p class="hint">
+        Una función agrupa pasos con un nombre. Acá <code>saludar(nombre)</code> devuelve un texto que mostramos en la página.
+      </p>
+      <div class="form-row">
+        <label for="quien">¿A quién saludamos?</label>
+        <input type="text" id="quien" placeholder="Ej: la clase" />
+      </div>
+      <button type="button" class="btn primary" id="btn-saludar">Llamar a la función saludar</button>
+      <div class="output" id="out-saludar" aria-live="polite">
+        <span class="placeholder">Acá verás el retorno de la función…</span>
+      </div>
+      <details class="code-peek">
+        <summary>Ver idea del código (para la clase)</summary>
+        <pre><code>function saludar(nombre) {
+  return 'Hola, ' + nombre + '!';
+}</code></pre>
+      </details>
+    </section>
+
+    <!-- Función con dos números -->
+    <section class="card" id="sumar">
+      <div class="card-head">
+        <span class="pill">3</span>
+        <h2>Otra función: sumar</h2>
+      </div>
+      <p class="hint">
+        Los inputs vienen como texto; con <code>Number(...)</code> los convertimos a número antes de sumar.
+      </p>
+      <div class="form-grid">
+        <div class="form-row">
+          <label for="a">Primer número</label>
+          <input type="number" id="a" value="5" />
+        </div>
+        <div class="form-row">
+          <label for="b">Segundo número</label>
+          <input type="number" id="b" value="3" />
+        </div>
+      </div>
+      <button type="button" class="btn secondary" id="btn-sumar">Sumar y mostrar resultado</button>
+      <div class="output" id="out-sumar" aria-live="polite">
+        <span class="placeholder">Resultado de la suma…</span>
+      </div>
+    </section>
+
+    <!-- Consola visual -->
+    <section class="card card-wide" id="consola">
+      <div class="card-head">
+        <span class="pill">+</span>
+        <h2>“Consola” en pantalla</h2>
+      </div>
+      <p class="hint">
+        En la consola del navegador se usa <code>console.log</code>. Acá imitamos eso: cada clic agrega una línea visible para que todos vean el mismo mensaje.
+      </p>
+      <div class="btn-group">
+        <button type="button" class="btn ghost" id="btn-log-1">console.log("¡Hola!")</button>
+        <button type="button" class="btn ghost" id="btn-log-2">console.log(2 + 2)</button>
+        <button type="button" class="btn ghost" id="btn-log-clear">Limpiar</button>
+      </div>
+      <div class="console-panel" id="log-panel" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      <code>script.js</code> es solo lectura en esta demo: sirve para entender cómo se arma todo.
+      Para escribir código vos: <a href="ejercicios.html">página de ejercicios</a>.
+    </p>
+  </footer>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
